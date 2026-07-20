@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gangs of Paris — Tallahassee Punk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #111;
+  background: #fff;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  body { color: #eee; background: #0a0a0a; }
+  .card { background: #1a1a1a !important; }
+  .track { border-color: #333 !important; }
+  .divider { background: #333 !important; }
+  .hero-stripe {
+    background: repeating-linear-gradient(90deg, #eee 0, #eee 12px, transparent 12px, transparent 20px) !important;
+  }
+  input { background: #1a1a1a !important; border-color: #444 !important; color: #eee !important; }
+  .btn-outline { border-color: #555 !important; color: #eee !important; }
+  .btn-outline:hover { background: #222 !important; }
+  .play-btn { background: #222 !important; }
+  .play-btn:hover { background: #333 !important; }
+  .chip { background: #222 !important; color: #aaa !important; }
+  .nav-link { color: #888 !important; }
+  .nav-link:hover, .nav-link.active { color: #eee !important; }
+  .nav-link.active::after { background: #eee !important; }
+  .accent-bar { background: #c44 !important; }
+}
+
+.container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { font-weight: 500; letter-spacing: 0.02em; }
+
+.gothic {
+  font-family: 'UnifrakturMaguntia', 'Old English Text MT', 'Engravers Old English', 'Cloister Black', 'Blackletter', serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-brand .gothic { font-size: 28px; }
+.nav-brand .sans { font-size: 18px; font-weight: 500; letter-spacing: 0.04em; }
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+.nav-link {
+  font-size: 14px;
+  color: #666;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+.nav-link:hover, .nav-link.active { color: #111; }
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #111;
+  border-radius: 1px;
+}
+
+.hero-stripe {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #111 0, #111 12px, transparent 12px, transparent 20px);
+}
+
+.section { display: none; animation: fadeIn 0.25s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.accent-bar {
+  width: 40px;
+  height: 3px;
+  background: #c44;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.btn:hover { opacity: 0.85; }
+.btn-outline {
+  background: transparent;
+  color: #111;
+  border: 1.5px solid #ddd;
+}
+.btn-outline:hover { background: #f5f5f5; }
+
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #eee;
+  font-size: 12px;
+  color: #555;
+  text-decoration: none;
+}
+
+.divider {
+  height: 1px;
+  background: #ddd;
+  margin: 24px 0;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+.track:last-child { border-bottom: none; }
+.track-num {
+  width: 28px;
+  text-align: right;
+  font-size: 13px;
+  color: #999;
+  font-variant-numeric: tabular-nums;
+}
+.track-title { flex: 1; font-size: 15px; }
+.track-time { font-size: 13px; color: #999; font-variant-numeric: tabular-nums; }
+
+.play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.play-btn:hover { background: #e0e0e0; }
+
+input[type="email"] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #ddd;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+input[type="email"]:focus { border-color: #111; }
+
+.show-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ddd;
+}
+.show-row:last-child { border-bottom: none; }
+.show-date { min-width: 56px; text-align: center; }
+.show-date .day { font-size: 28px; font-weight: 500; line-height: 1; }
+.show-date .month { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+.show-info { flex: 1; min-width: 0; }
+.show-info .venue { font-size: 15px; font-weight: 500; }
+.show-info .city { font-size: 13px; color: #666; margin-top: 2px; }
+
+.source-tag {
+  font-size: 11px;
+  color: #999;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .nav { flex-direction: column; align-items: flex-start; }
+  .nav-links { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Navigation -->
+<div class="nav">
+  <div class="nav-brand">
+    <div class="gothic">GøP</div>
+    <div class="sans">Gangs of Paris</div>
+  </div>
+  <nav class="nav-links">
+    <button class="nav-link active" data-section="hero" onclick="showSection('hero')">home</button>
+    <button class="nav-link" data-section="shows" onclick="showSection('shows')">shows</button>
+    <button class="nav-link" data-section="music" onclick="showSection('music')">music</button>
+    <button class="nav-link" data-section="about" onclick="showSection('about')">about</button>
+    <button class="nav-link" data-section="contact" onclick="showSection('contact')">contact</button>
+  </nav>
+</div>
+<div class="hero-stripe"></div>
+
+<!-- HERO -->
+<div id="hero" class="section active" style="padding: 48px 0 32px;">
+  <div class="accent-bar"></div>
+  <div style="margin-bottom: 16px;">
+    <div class="gothic" style="font-size: 64px; margin-bottom: 4px;">Gangs of Paris</div>
+    <p style="font-size: 17px; color: #666;">Fast & Groovy Punk Riffs from Tallahassee, FL</p>
+  </div>
+  <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+    <button class="btn" onclick="showSection('music')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg>
+      Listen Now
+    </button>
+    <a href="https://www.instagram.com/gangsofparis_band/" target="_blank" class="btn btn-outline" style="display:inline-flex; align-items:center; gap:6px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.05 5.81c0-2.4 2.82-3.69 4.64-2.11l7.13 6.19c1.27 1.11 1.29 3.08.03 4.2l-7.13 6.38c-1.8 1.61-4.67.33-4.67-2.09v-2.09a6.7 6.7 0 0 1-1.95-.36 6.5 6.5 0 0 1-2.31-1.41c-.51-.53-1.29-.69-1.97-.42-.67.28-1.12.94-1.12 1.67 0 2.31.57 4.48 1.96 6.14 1.3 1.54 3.14 2.46 5.39 2.76V5.81zm3.46-.76c-.65-.56-1.66-.1-1.66.77v2.96l-.01.1a.9.9 0 0 1-.99.94l-.4.04c-4.08.49-5.95 3.2-5.95 7.14 2.04-2.1 3.84-2.47 6.35-2.53.55-.01 1 .45 1 1v2.93c0 .81.9 1.26 1.54.84l.13-.1 7.14-6.38c.42-.38.44-1.02.07-1.42l-.08-.08-7.14-6.19z" fill="currentColor"/></svg>
+      @gangsofparis_band
+    </a>
+  </div>
+  <div class="card" style="margin-top: 32px;">
+    <div style="font-size: 13px; color: #999; margin-bottom: 8px;">Latest Single</div>
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <div style="width: 64px; height: 64px; border-radius: 8px; background: #111; display: flex; align-items: center; justify-content: center;">
+        <div class="gothic" style="font-size: 28px; color: #fff;">GøP</div>
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 500;">Guillotine</div>
+        <div style="font-size: 13px; color: #666; margin-top: 2px;">Single / 2025</div>
+      </div>
+      <a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="play-btn" style="margin-left: auto;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg>
+      </a>
+    </div>
+    <div class="source-tag" style="margin-top: 10px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.97 8.07C4.99 7.34 6.19 7.1 7 7.1h2a.9.9 0 1 1 0 1.8H7c-.52 0-1.33.17-1.97.63-.6.43-1.13 1.16-1.13 2.47s.53 2.04 1.13 2.47c.65.47 1.45.63 1.97.63h2a.9.9 0 1 1 0 1.8H7c-.81 0-2.01-.24-3.03-.97C2.91 15.16 2.1 13.9 2.1 12s.81-3.16 1.87-3.93zm10.13-.07a.9.9 0 0 1 .9-.9h2c.81 0 2.01.24 3.03.97 1.06.77 1.87 2.03 1.87 3.93s-.81 3.16-1.87 3.93c-1.02.73-2.22.97-3.03.97h-2a.9.9 0 0 1 0-1.8h2c.52 0 1.33-.17 1.97-.63.6-.43 1.13-1.16 1.13-2.47s-.53-2.04-1.13-2.47c-.65-.47-1.45-.63-1.97-.63h-2a.9.9 0 0 1-.9-.9zM7.1 12a.9.9 0 0 1 .9-.9h8a.9.9 0 1 1 0 1.8H8a.9.9 0 0 1-.9-.9z" fill="currentColor"/></svg>
+      Sourced from Spotify
+    </div>
+  </div>
+</div>
+
+<!-- SHOWS -->
+<div id="shows" class="section" style="padding: 32px 0;">
+  <div class="accent-bar"></div>
+  <h2 style="font-size: 28px; margin-bottom: 4px;">Upcoming Shows</h2>
+  <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Catch us live — Tallahassee DIY scene & beyond</p>
+  
+  <div class="card" style="text-align: center;">
+    <div class="gothic" style="font-size: 48px; margin-bottom: 12px; opacity: 0.25;">GøP</div>
+    <p style="font-size: 15px; color: #666;">No confirmed dates found online</p>
+    <p style="font-size: 13px; color: #999; margin-top: 4px;">Follow <a href="https://www.instagram.com/gangsofparis_band/" target="_blank" style="text-decoration: underline; color: #111;">@gangsofparis_band</a> for announcements</p>
+  </div>
+  
+  <div class="divider"></div>
+  <p style="font-size: 13px; color: #999;">Past appearances include the Tallahassee DIY scene. Mentioned in <em>Tallahassee Magazine</em> Tally Underground (Apr 2026).</p>
+</div>
+
+<!-- MUSIC -->
+<div id="music" class="section" style="padding: 32px 0;">
+  <div class="accent-bar"></div>
+  <h2 style="font-size: 28px; margin-bottom: 4px;">Music</h2>
+  <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Releases, Singles & Compilation Features</p>
+  
+  <div class="card" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+      <div style="width: 80px; height: 80px; border-radius: 8px; background: #111; display: flex; align-items: center; justify-content: center;">
+        <div class="gothic" style="font-size: 36px; color: #fff;">GøP</div>
+      </div>
+      <div>
+        <div style="font-size: 18px; font-weight: 500;">Singles & EPs</div>
+        <div style="font-size: 13px; color: #666; margin-top: 2px;">2024 — Present</div>
+        <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+          <a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="chip">Spotify</a>
+          <a href="https://music.apple.com/us/album/del-vikings-of-paris-single/1754979970" target="_blank" class="chip">Apple Music</a>
+        </div>
+      </div>
+    </div>
+    <div class="divider" style="margin: 0 0 8px;"></div>
+    <div class="track"><div class="track-num">1</div><div class="track-title">Eco Terrorists</div><div class="track-time">—</div><a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a></div>
+    <div class="track"><div class="track-num">2</div><div class="track-title">Guillotine</div><div class="track-time">—</div><a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a></div>
+    <div class="track"><div class="track-num">3</div><div class="track-title">The Ballad of John Brown</div><div class="track-time">2:26</div><a href="https://open.spotify.com/track/73FlN7Tz1CFR2elllRHoYc" target="_blank" class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a></div>
+    <div class="track"><div class="track-num">4</div><div class="track-title">The Fire In You</div><div class="track-time">—</div><a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a></div>
+    <div class="track"><div class="track-num">5</div><div class="track-title">6 Shots</div><div class="track-time">—</div><a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a></div>
+    <div class="track"><div class="track-num">6</div><div class="track-title">Del Vikings of Paris</div><div class="track-time">2:00</div><a href="https://music.apple.com/us/album/del-vikings-of-paris-single/1754979970" target="_blank" class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a></div>
+  </div>
+
+  <div class="card">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <div style="width: 64px; height: 64px; border-radius: 8px; background: #e8e8e8; display: flex; align-items: center; justify-content: center;">
+        <div class="gothic" style="font-size: 28px;">GøP</div>
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 500;">Punx Giving: Volume 4 — All of Us Together</div>
+        <div style="font-size: 13px; color: #666; margin-top: 2px;">Compilation / 2024 / "The Ballad of John Brown"</div>
+      </div>
+      <a href="https://www.discogs.com/ja/artist/16102629-Gangs-Of-Paris" target="_blank" class="play-btn" style="margin-left: auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7.76 3.1c.5 0 .98.14 1.41.39l10.36 6.12c1.32.78 1.76 2.48.98 3.8-.24.41-.58.75-.98 1l-10.37 6.11c-1.32.78-3.02.34-3.8-.98a2.9 2.9 0 0 1-.38-1.41V5.89c0-1.53 1.24-2.78 2.78-2.78zm-1 15.02c0 .17.05.35.13.5.28.46.87.62 1.33.34l10.36-6.11a.93.93 0 0 0 .35-.35c.27-.47.11-1.07-.35-1.34L8.26 5.04a.93.93 0 0 0-.5-.13c-.54 0-.98.44-.98.98v12.23z" fill="currentColor"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section" style="padding: 32px 0;">
+  <div class="accent-bar"></div>
+  <h2 style="font-size: 28px; margin-bottom: 4px;">About</h2>
+  <p style="font-size: 14px; color: #666; margin-bottom: 20px;">The Story So Far</p>
+  
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="card">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+        <div class="gothic" style="font-size: 32px;">GøP</div>
+        <div style="font-size: 13px; color: #999;">Gangs of Paris</div>
+      </div>
+      <p style="font-size: 15px; line-height: 1.6; color: #666;">
+        Inspired by the burning spirit of the Parisian gangs of the 1980s, Gangs of Paris delivers fast and groovy punk riffs with uncompromising energy to Tallahassee's DIY scene. Formed in 2022, we aim to keep providing fun & interactive live performances layered with a strong socially conscious message.
+      </p>
+      <div class="source-tag" style="margin-top: 10px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.97 8.07C4.99 7.34 6.19 7.1 7 7.1h2a.9.9 0 1 1 0 1.8H7c-.52 0-1.33.17-1.97.63-.6.43-1.13 1.16-1.13 2.47s.53 2.04 1.13 2.47c.65.47 1.45.63 1.97.63h2a.9.9 0 1 1 0 1.8H7c-.81 0-2.01-.24-3.03-.97C2.91 15.16 2.1 13.9 2.1 12s.81-3.16 1.87-3.93zm10.13-.07a.9.9 0 0 1 .9-.9h2c.81 0 2.01.24 3.03.97 1.06.77 1.87 2.03 1.87 3.93s-.81 3.16-1.87 3.93c-1.02.73-2.22.97-3.03.97h-2a.9.9 0 0 1 0-1.8h2c.52 0 1.33-.17 1.97-.63.6-.43 1.13-1.16 1.13-2.47s-.53-2.04-1.13-2.47c-.65-.47-1.45-.63-1.97-.63h-2a.9.9 0 0 1-.9-.9zM7.1 12a.9.9 0 0 1 .9-.9h8a.9.9 0 1 1 0 1.8H8a.9.9 0 0 1-.9-.9z" fill="currentColor"/></svg>
+        Sourced from Spotify Artist Bio
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Vocals</div>
+        <div style="font-size: 15px; font-weight: 500;">Ben</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Lead Guitar</div>
+        <div style="font-size: 15px; font-weight: 500;">Max</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Rhythm Guitar</div>
+        <div style="font-size: 15px; font-weight: 500;">Dean</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Drums</div>
+        <div style="font-size: 15px; font-weight: 500;">Alberto</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div style="font-size: 13px; color: #999; margin-bottom: 8px;">Press</div>
+      <p style="font-size: 14px; color: #666; line-height: 1.5;">
+        Featured in <em>Tallahassee Magazine</em> — "Tally Underground" (April 2026).<br>
+        Guitarist posted on <a href="https://www.reddit.com/r/punk/comments/1i5rnwm/i_play_guitar_in_this_band_gangs_of_paris_and_we/" target="_blank" style="text-decoration: underline; color: #111;">r/punk</a> about the <em>Guillotine</em> release for inauguration day.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section" style="padding: 32px 0;">
+  <div class="accent-bar"></div>
+  <h2 style="font-size: 28px; margin-bottom: 4px;">Contact</h2>
+  <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Booking, Press, or Just Saying Hey</p>
+  
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="card">
+      <div style="font-size: 13px; color: #999; margin-bottom: 12px;">Main Contact</div>
+      <a href="https://www.instagram.com/gangsofparis_band/" target="_blank" style="font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; color: inherit;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.05 5.81c0-2.4 2.82-3.69 4.64-2.11l7.13 6.19c1.27 1.11 1.29 3.08.03 4.2l-7.13 6.38c-1.8 1.61-4.67.33-4.67-2.09v-2.09a6.7 6.7 0 0 1-1.95-.36 6.5 6.5 0 0 1-2.31-1.41c-.51-.53-1.29-.69-1.97-.42-.67.28-1.12.94-1.12 1.67 0 2.31.57 4.48 1.96 6.14 1.3 1.54 3.14 2.46 5.39 2.76V5.81zm3.46-.76c-.65-.56-1.66-.1-1.66.77v2.96l-.01.1a.9.9 0 0 1-.99.94l-.4.04c-4.08.49-5.95 3.2-5.95 7.14 2.04-2.1 3.84-2.47 6.35-2.53.55-.01 1 .45 1 1v2.93c0 .81.9 1.26 1.54.84l.13-.1 7.14-6.38c.42-.38.44-1.02.07-1.42l-.08-.08-7.14-6.19z" fill="currentColor"/></svg>
+        @gangsofparis_band
+      </a>
+      <p style="font-size: 13px; color: #999; margin-top: 6px;">DM us on Instagram for bookings, press, or collabs</p>
+    </div>
+    
+    <div class="card">
+      <div style="font-size: 13px; color: #999; margin-bottom: 12px;">Follow</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="https://www.instagram.com/gangsofparis_band/" target="_blank" class="chip">Instagram</a>
+        <a href="https://open.spotify.com/artist/18CUxlOlR7mAy3hc8RzgMl" target="_blank" class="chip">Spotify</a>
+        <a href="https://music.apple.com/us/album/del-vikings-of-paris-single/1754979970" target="_blank" class="chip">Apple Music</a>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div style="font-size: 13px; color: #999; margin-bottom: 12px;">Mailing List</div>
+      <p style="font-size: 14px; color: #666; margin-bottom: 12px;">Get show announcements and new music. No spam, no labels, just us.</p>
+      <div style="display: flex; gap: 8px;">
+        <input type="email" placeholder="your@email.com" style="flex: 1;">
+        <button class="btn" onclick="this.textContent='Subscribed'; this.style.opacity='0.7'; this.disabled=true;">Join</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="padding: 24px 0; margin-top: 16px; border-top: 1px solid #ddd; text-align: center;">
+  <div class="gothic" style="font-size: 24px; margin-bottom: 10px;">GøP</div>
+  <p style="font-size: 12px; color: #999;">Gangs of Paris / Tallahassee, FL / Est. 2022</p>
+  <p style="font-size: 12px; color: #999; margin-top: 4px;">DIY Till We Die</p>
+  <a href="https://www.instagram.com/gangsofparis_band/" target="_blank" style="font-size: 12px; color: #999; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.05 5.81c0-2.4 2.82-3.69 4.64-2.11l7.13 6.19c1.27 1.11 1.29 3.08.03 4.2l-7.13 6.38c-1.8 1.61-4.67.33-4.67-2.09v-2.09a6.7 6.7 0 0 1-1.95-.36 6.5 6.5 0 0 1-2.31-1.41c-.51-.53-1.29-.69-1.97-.42-.67.28-1.12.94-1.12 1.67 0 2.31.57 4.48 1.96 6.14 1.3 1.54 3.14 2.46 5.39 2.76V5.81zm3.46-.76c-.65-.56-1.66-.1-1.66.77v2.96l-.01.1a.9.9 0 0 1-.99.94l-.4.04c-4.08.49-5.95 3.2-5.95 7.14 2.04-2.1 3.84-2.47 6.35-2.53.55-.01 1 .45 1 1v2.93c0 .81.9 1.26 1.54.84l.13-.1 7.14-6.38c.42-.38.44-1.02.07-1.42l-.08-.08-7.14-6.19z" fill="currentColor"/></svg>
+    @gangsofparis_band
+  </a>
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.nav-link[data-section="' + id + '"]').classList.add('active');
+}
+</script>
+
+</body>
+</html>
